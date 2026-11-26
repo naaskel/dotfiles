@@ -34,7 +34,7 @@ opt.writebackup = false
 opt.swapfile = false
 opt.undofile = true
 opt.updatetime = 300
-opt.timeoutlen = 500
+opt.timeout = false
 opt.ttimeoutlen = 0
 opt.confirm = true
 
