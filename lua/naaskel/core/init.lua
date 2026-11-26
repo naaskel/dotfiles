@@ -1,0 +1,5 @@
+require('naaskel.core.options')
+require('naaskel.core.statusline')
+require('naaskel.core.keymaps')
+require('naaskel.core.diagnostics')
+require('naaskel.core.filetypes')

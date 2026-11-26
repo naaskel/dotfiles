@@ -64,9 +64,20 @@ local function file()
 end
 
 local function branch()
-  local name = vim.b.git_branch
+  local name = vim.b.gitsigns_head or vim.g.gitsigns_head
   if not name or name == "" then return "" end
-  return " " .. color("green", "\u{e0a0} " .. name)
+  return " " .. color("green", "\u{e0a0} " .. name:gsub("%%", "%%%%"))
+end
+
+local function diff()
+  local d = vim.b.gitsigns_status_dict
+  if not d then return "" end
+  local parts = {}
+  for _, k in ipairs({ { "added", "+", "green" }, { "changed", "~", "orange" }, { "removed", "-", "red" } }) do
+    local n = d[k[1]] or 0
+    if n > 0 then table.insert(parts, color(k[3], k[2] .. n)) end
+  end
+  return #parts > 0 and " " .. table.concat(parts, " ") or ""
 end
 
 local function filetype()
@@ -88,7 +99,7 @@ end
 function M.render()
   local left = vim.tbl_filter(function(part) return part ~= "" end, {
     mode(),
-    file() .. branch(),
+    file() .. branch() .. diff(),
     filetype(),
     filesize(),
   })
@@ -108,19 +119,7 @@ end
 set_colors()
 vim.api.nvim_create_autocmd("ColorScheme", { group = group, callback = set_colors })
 
-vim.api.nvim_create_autocmd({ "BufEnter", "FocusGained" }, {
-  group = group,
-  callback = function(ev)
-    local buf = ev.buf
-    vim.system({ "git", "-C", vim.fn.expand("%:p:h"), "branch", "--show-current" }, { text = true }, function(r)
-      vim.schedule(function()
-        if not vim.api.nvim_buf_is_valid(buf) then return end
-        vim.b[buf].git_branch = r.code == 0 and vim.trim(r.stdout):gsub("%%", "%%%%") or ""
-        vim.cmd.redrawstatus()
-      end)
-    end)
-  end,
-})
+vim.api.nvim_create_autocmd("User", { group = group, pattern = "GitSignsUpdate", command = "redrawstatus" })
 
 vim.api.nvim_create_autocmd("ModeChanged", { group = group, command = "redrawstatus" })
 
