@@ -14,3 +14,15 @@ vim.api.nvim_create_autocmd("LspAttach", {
         vim.keymap.set("n", "<leader>ca", "<cmd>FzfLua lsp_code_actions<CR>", { buffer = ev.buf, desc = "Code actions" })
     end,
 })
+
+local hover_timer = vim.uv.new_timer()
+vim.api.nvim_create_autocmd("CursorMoved", {
+    group = vim.api.nvim_create_augroup("naaskel_auto_hover", {}),
+    callback = function()
+        hover_timer:start(2000, 0, vim.schedule_wrap(function()
+            if vim.api.nvim_get_mode().mode == "n" and #vim.lsp.get_clients({ bufnr = 0, method = "textDocument/hover" }) > 0 then
+                vim.lsp.buf.hover({ silent = true, focus = false })
+            end
+        end))
+    end,
+})
