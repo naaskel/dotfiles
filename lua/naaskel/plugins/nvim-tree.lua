@@ -9,6 +9,16 @@ vim.pack.add({
 require("nvim-tree").setup({
     sync_root_with_cwd = true,
     view = { side = "right" },
+    filters = {
+        git_ignored = false,
+        custom = {
+            [[\.pyc$]],
+            [[^__pycache__$]],
+            [[^\.DS_Store$]],
+            [[^\.git$]],
+            [[^\.venv$]],
+        },
+    },
 })
 
 vim.api.nvim_create_autocmd("QuitPre", {
