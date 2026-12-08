@@ -1,0 +1,8 @@
+[user]
+	name = naaskel
+	email = 45149007+naaskel@users.noreply.github.com
+
+[alias]
+    fp = !git fetch && git pull
+[init]
+	defaultObjectFormat = sha256

@@ -1,0 +1,8 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+[status]
+disabled = false
+
+[cmd_duration]
+show_notifications = true
+min_time_to_notify = 60_000

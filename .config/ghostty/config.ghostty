@@ -1,0 +1,27 @@
+font-family = Fira Code
+font-feature = +calt
+font-feature = +liga
+font-size = 14
+font-thicken = true
+
+theme = Monokai Remastered
+
+background-opacity = 0.8
+background-blur = macos-glass-regular
+
+copy-on-select = clipboard
+window-save-state = always
+window-inherit-working-directory = true
+
+keybind = global:cmd+grave_accent=toggle_quick_terminal
+quick-terminal-position = center
+quick-terminal-screen = macos-menu-bar
+quick-terminal-animation-duration = 0.2
+quick-terminal-autohide = true
+
+window-padding-x = 10
+window-padding-y = 8
+window-padding-balance = true
+macos-option-as-alt = left
+mouse-hide-while-typing = true
+shell-integration-features = cursor,sudo,title
