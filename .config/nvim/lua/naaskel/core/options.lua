@@ -39,6 +39,7 @@ opt.updatetime = 300
 opt.timeout = false
 opt.ttimeoutlen = 0
 opt.confirm = true
+opt.virtualedit = ""
 
 opt.mouse = "a"
 opt.clipboard:append("unnamedplus")
