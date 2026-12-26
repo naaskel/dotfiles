@@ -25,7 +25,7 @@ map_multistep("i", "<CR>", { "blink_accept", "minipairs_cr" })
 map_multistep("i", "<BS>", { "minipairs_bs" })
 
 require("mini.basics").setup()
-require("mini.cmdline").setup()
+require("mini.cmdline").setup({ autocomplete = { enable = false }, autocorrect = { enable = false } })
 require("mini.git").setup()
 require("mini.input").setup()
 require("mini.misc").setup_auto_root()
