@@ -4,5 +4,6 @@
 
 [alias]
     fp = !git fetch && git pull
+	rr = !git fetch -p && git for-each-ref --format=\"%(if:equals=[gone])%(upstream:track)%(then)%(refname:short)%(end)\" refs/heads | xargs -r git branch -D
 [init]
 	defaultObjectFormat = sha256
